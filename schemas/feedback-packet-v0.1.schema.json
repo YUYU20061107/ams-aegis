@@ -1,0 +1,307 @@
+{
+  "$defs": {
+    "AffectiveExpression": {
+      "additionalProperties": false,
+      "description": "Part 3 of FeedbackPacket: external rhetorical/affective expression.",
+      "properties": {
+        "feedback_vector": {
+          "$ref": "#/$defs/FeedbackVector"
+        },
+        "rhetorical_framing": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rhetorical Framing"
+        },
+        "style_mode": {
+          "default": "neutral",
+          "enum": [
+            "supportive",
+            "neutral",
+            "critical"
+          ],
+          "title": "Style Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "feedback_vector"
+      ],
+      "title": "AffectiveExpression",
+      "type": "object"
+    },
+    "EvidenceItem": {
+      "additionalProperties": false,
+      "description": "Part 2 of FeedbackPacket: verifiable evidence artifact with SHA-256 provenance.",
+      "properties": {
+        "digest_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Digest Sha256",
+          "type": "string"
+        },
+        "evidence_id": {
+          "minLength": 1,
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "excerpt": {
+          "default": "",
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "locator": {
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "test_output",
+            "tool_trace",
+            "artifact_hash",
+            "exit_code",
+            "verifier_log"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        },
+        "verified_by": {
+          "minLength": 1,
+          "title": "Verified By",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "source_type",
+        "locator",
+        "digest_sha256",
+        "verified_by"
+      ],
+      "title": "EvidenceItem",
+      "type": "object"
+    },
+    "FeedbackVector": {
+      "additionalProperties": false,
+      "description": "Unified 5D external management feedback vector e(t) = [v, a, p, s, c].\n\nEpistemic invariant: strictly external management state; never internal neural\nactivation or subjective/phenomenal emotion.",
+      "properties": {
+        "a": {
+          "description": "Intensity in [0.0, 1.0]",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "A",
+          "type": "number"
+        },
+        "c": {
+          "description": "Control in [0.0, 1.0]",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "C",
+          "type": "number"
+        },
+        "p": {
+          "description": "Pressure in [0.0, 1.0]",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "P",
+          "type": "number"
+        },
+        "s": {
+          "description": "Support in [0.0, 1.0]",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "S",
+          "type": "number"
+        },
+        "v": {
+          "description": "Valence in [-1.0, 1.0]",
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "V",
+          "type": "number"
+        }
+      },
+      "required": [
+        "v",
+        "a",
+        "p",
+        "s",
+        "c"
+      ],
+      "title": "FeedbackVector",
+      "type": "object"
+    },
+    "ManagementAdvice": {
+      "additionalProperties": false,
+      "description": "Part 4 of FeedbackPacket: actionable management guidance.",
+      "properties": {
+        "action_items": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Action Items",
+          "type": "array"
+        },
+        "focus_areas": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Focus Areas",
+          "type": "array"
+        },
+        "priority": {
+          "default": "normal",
+          "enum": [
+            "low",
+            "normal",
+            "high",
+            "critical"
+          ],
+          "title": "Priority",
+          "type": "string"
+        }
+      },
+      "title": "ManagementAdvice",
+      "type": "object"
+    },
+    "ObjectiveEvaluation": {
+      "additionalProperties": false,
+      "description": "Part 1 of FeedbackPacket: objective task evaluation.",
+      "properties": {
+        "criteria_results": {
+          "additionalProperties": {
+            "type": "boolean"
+          },
+          "title": "Criteria Results",
+          "type": "object"
+        },
+        "passed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Passed"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Score"
+        },
+        "summary": {
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary"
+      ],
+      "title": "ObjectiveEvaluation",
+      "type": "object"
+    },
+    "PolicyDirective": {
+      "additionalProperties": false,
+      "description": "Part 5 of FeedbackPacket: AEGIS-isolated execution narrowing directive.",
+      "properties": {
+        "allowed_tools_subset": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Allowed Tools Subset"
+        },
+        "directive_id": {
+          "minLength": 1,
+          "title": "Directive Id",
+          "type": "string"
+        },
+        "max_tokens_override": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Tokens Override"
+        },
+        "requires_aegis_approval": {
+          "const": true,
+          "default": true,
+          "title": "Requires Aegis Approval",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "directive_id"
+      ],
+      "title": "PolicyDirective",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Strictly separated 5-part management feedback packet.",
+  "properties": {
+    "affective_expression": {
+      "$ref": "#/$defs/AffectiveExpression"
+    },
+    "management_advice": {
+      "$ref": "#/$defs/ManagementAdvice"
+    },
+    "objective_evaluation": {
+      "$ref": "#/$defs/ObjectiveEvaluation"
+    },
+    "policy_directives": {
+      "items": {
+        "$ref": "#/$defs/PolicyDirective"
+      },
+      "title": "Policy Directives",
+      "type": "array"
+    },
+    "verifiable_evidence": {
+      "items": {
+        "$ref": "#/$defs/EvidenceItem"
+      },
+      "title": "Verifiable Evidence",
+      "type": "array"
+    }
+  },
+  "required": [
+    "objective_evaluation",
+    "affective_expression"
+  ],
+  "title": "FeedbackPacket",
+  "type": "object"
+}
