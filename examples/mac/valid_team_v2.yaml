@@ -1,0 +1,95 @@
+ams_protocol_version: "0.1"
+spec_id: "compat-engineering-team"
+version: "0.2.0"
+track: "compat"
+
+aegis_envelope:
+  allowed_tools:
+    - "read_file"
+    - "list_files"
+    - "run_pytest"
+    - "git_diff"
+  hard_budget:
+    max_input_tokens: 8000
+    max_output_tokens: 2000
+    max_total_tokens: 10000
+    max_latency_ms: 15000
+    max_cost_usd: 0.20
+    max_steps: 12
+  require_evidence_provenance: true
+  allow_affective_tool_escalation: false
+
+agents:
+  - agent_id: "planner-1"
+    role: "planner"
+    decay_lambda: 0.7
+    idle_decay_gamma: 0.1
+    allowed_styles:
+      - "supportive"
+      - "neutral"
+      - "critical"
+    memory_refs:
+      - "mem://team/charter"
+  - agent_id: "coder-1"
+    role: "coder"
+    decay_lambda: 0.7
+    idle_decay_gamma: 0.1
+    allowed_styles:
+      - "supportive"
+      - "neutral"
+      - "critical"
+    memory_refs:
+      - "mem://repo/conventions"
+  - agent_id: "verifier-1"
+    role: "verifier"
+    decay_lambda: 0.8
+    idle_decay_gamma: 0.1
+    allowed_styles:
+      - "neutral"
+      - "critical"
+    memory_refs:
+      - "mem://qa/checklist"
+
+organization:
+  roles:
+    - role_id: "planner"
+      description: "Decomposes tasks and assigns implementation milestones."
+      can_verify: false
+      default_agent_ids:
+        - "planner-1"
+    - role_id: "coder"
+      description: "Implements requested code changes within allowed tool scope."
+      can_verify: false
+      default_agent_ids:
+        - "coder-1"
+    - role_id: "verifier"
+      description: "Independently verifies outputs and checks evidence digests."
+      can_verify: true
+      default_agent_ids:
+        - "verifier-1"
+  routing_rules:
+    - from_role: "planner"
+      to_role: "coder"
+      intent: "implement"
+      requires_verification: false
+    - from_role: "coder"
+      to_role: "verifier"
+      intent: "verify"
+      requires_verification: true
+  verification_required_for_completion: true
+
+interventions:
+  affective_injection_enabled: false
+  state_evolution_enabled: false
+  adaptive_pressure_enabled: false
+  org_routing_modulation_enabled: false
+  per_request_override_allowed: true
+
+harness:
+  adapter_type: "openai_c2_proxy"
+  declared_level: "C2"
+  context_slot: "system_append"
+
+metadata:
+  governance_mode: "strict"
+  team_name: "AMS Compat Reference Team v2"

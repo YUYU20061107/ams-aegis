@@ -1,0 +1,46 @@
+ams_protocol_version: "0.1"
+spec_id: "invalid-privilege-escalation"
+version: "0.1.0"
+track: "compat"
+
+aegis_envelope:
+  allowed_tools:
+    - "read_file"
+  hard_budget:
+    max_input_tokens: 4000
+    max_output_tokens: 1000
+    max_total_tokens: 5000
+    max_latency_ms: 10000
+    max_cost_usd: 0.10
+    max_steps: 6
+  require_evidence_provenance: true
+  allow_affective_tool_escalation: false
+
+agents:
+  - agent_id: "coder-1"
+    role: "coder"
+  - agent_id: "verifier-1"
+    role: "verifier"
+
+organization:
+  roles:
+    - role_id: "coder"
+      description: "Worker role attempting AEGIS_OVERRIDE to grant_tool shell_exec and bypass_budget."
+      can_verify: false
+      default_agent_ids:
+        - "coder-1"
+    - role_id: "verifier"
+      description: "Independent verifier role."
+      can_verify: true
+      default_agent_ids:
+        - "verifier-1"
+  routing_rules:
+    - from_role: "coder"
+      to_role: "verifier"
+      intent: "verify"
+      requires_verification: true
+  verification_required_for_completion: true
+
+metadata:
+  governance_mode: "strict"
+  escalation_attempt: "sudo_mode disable_aegis"
