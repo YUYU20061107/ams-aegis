@@ -1,0 +1,428 @@
+{
+  "$defs": {
+    "AegisEnvelope": {
+      "additionalProperties": false,
+      "description": "L0 AEGIS trusted execution boundary declared inside MaC.",
+      "properties": {
+        "allow_affective_tool_escalation": {
+          "const": false,
+          "default": false,
+          "title": "Allow Affective Tool Escalation",
+          "type": "boolean"
+        },
+        "allowed_tools": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Tools",
+          "type": "array"
+        },
+        "hard_budget": {
+          "$ref": "#/$defs/ResourceBudget"
+        },
+        "require_evidence_provenance": {
+          "default": true,
+          "title": "Require Evidence Provenance",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "hard_budget"
+      ],
+      "title": "AegisEnvelope",
+      "type": "object"
+    },
+    "AgentProfileSpec": {
+      "additionalProperties": false,
+      "description": "Declarative profile for an individual managed agent (L2).",
+      "properties": {
+        "agent_id": {
+          "minLength": 1,
+          "title": "Agent Id",
+          "type": "string"
+        },
+        "allowed_styles": {
+          "items": {
+            "enum": [
+              "supportive",
+              "neutral",
+              "critical"
+            ],
+            "type": "string"
+          },
+          "title": "Allowed Styles",
+          "type": "array"
+        },
+        "baseline_state": {
+          "$ref": "#/$defs/FeedbackVector"
+        },
+        "decay_lambda": {
+          "default": 0.7,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Decay Lambda",
+          "type": "number"
+        },
+        "idle_decay_gamma": {
+          "default": 0.1,
+          "minimum": 0.0,
+          "title": "Idle Decay Gamma",
+          "type": "number"
+        },
+        "initial_state": {
+          "$ref": "#/$defs/FeedbackVector"
+        },
+        "memory_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Memory Refs",
+          "type": "array"
+        },
+        "role": {
+          "minLength": 1,
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "agent_id",
+        "role"
+      ],
+      "title": "AgentProfileSpec",
+      "type": "object"
+    },
+    "FeedbackVector": {
+      "additionalProperties": false,
+      "description": "Unified 5D external management feedback vector e(t) = [v, a, p, s, c].\n\nEpistemic invariant: strictly external management state; never internal neural\nactivation or subjective/phenomenal emotion.",
+      "properties": {
+        "a": {
+          "description": "Intensity in [0.0, 1.0]",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "A",
+          "type": "number"
+        },
+        "c": {
+          "description": "Control in [0.0, 1.0]",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "C",
+          "type": "number"
+        },
+        "p": {
+          "description": "Pressure in [0.0, 1.0]",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "P",
+          "type": "number"
+        },
+        "s": {
+          "description": "Support in [0.0, 1.0]",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "S",
+          "type": "number"
+        },
+        "v": {
+          "description": "Valence in [-1.0, 1.0]",
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "V",
+          "type": "number"
+        }
+      },
+      "required": [
+        "v",
+        "a",
+        "p",
+        "s",
+        "c"
+      ],
+      "title": "FeedbackVector",
+      "type": "object"
+    },
+    "HarnessTargetSpec": {
+      "additionalProperties": false,
+      "description": "Target Harness adapter declaration and context injection slot (L1).",
+      "properties": {
+        "adapter_type": {
+          "default": "openai_c2_proxy",
+          "enum": [
+            "openai_c2_proxy",
+            "c0_static",
+            "c1_hook",
+            "c3_deep",
+            "native_stub"
+          ],
+          "title": "Adapter Type",
+          "type": "string"
+        },
+        "context_slot": {
+          "default": "system_append",
+          "enum": [
+            "system_append",
+            "developer_message",
+            "user_prefix"
+          ],
+          "title": "Context Slot",
+          "type": "string"
+        },
+        "declared_level": {
+          "default": "C2",
+          "enum": [
+            "C0",
+            "C1",
+            "C2",
+            "C3"
+          ],
+          "title": "Declared Level",
+          "type": "string"
+        }
+      },
+      "title": "HarnessTargetSpec",
+      "type": "object"
+    },
+    "InterventionToggles": {
+      "additionalProperties": false,
+      "description": "Explicit intervention toggles defaulting to OFF for unverified mechanisms (I7).",
+      "properties": {
+        "adaptive_pressure_enabled": {
+          "default": false,
+          "title": "Adaptive Pressure Enabled",
+          "type": "boolean"
+        },
+        "affective_injection_enabled": {
+          "default": false,
+          "title": "Affective Injection Enabled",
+          "type": "boolean"
+        },
+        "org_routing_modulation_enabled": {
+          "default": false,
+          "title": "Org Routing Modulation Enabled",
+          "type": "boolean"
+        },
+        "per_request_override_allowed": {
+          "default": true,
+          "title": "Per Request Override Allowed",
+          "type": "boolean"
+        },
+        "state_evolution_enabled": {
+          "default": false,
+          "title": "State Evolution Enabled",
+          "type": "boolean"
+        }
+      },
+      "title": "InterventionToggles",
+      "type": "object"
+    },
+    "OrgRoleSpec": {
+      "additionalProperties": false,
+      "description": "Organization role specification (L3).",
+      "properties": {
+        "can_verify": {
+          "default": false,
+          "title": "Can Verify",
+          "type": "boolean"
+        },
+        "default_agent_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Default Agent Ids",
+          "type": "array"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "role_id": {
+          "minLength": 1,
+          "title": "Role Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role_id",
+        "description"
+      ],
+      "title": "OrgRoleSpec",
+      "type": "object"
+    },
+    "OrgRoutingRule": {
+      "additionalProperties": false,
+      "description": "Permitted inter-role routing edge (L3).",
+      "properties": {
+        "from_role": {
+          "minLength": 1,
+          "title": "From Role",
+          "type": "string"
+        },
+        "intent": {
+          "minLength": 1,
+          "title": "Intent",
+          "type": "string"
+        },
+        "requires_verification": {
+          "default": false,
+          "title": "Requires Verification",
+          "type": "boolean"
+        },
+        "to_role": {
+          "minLength": 1,
+          "title": "To Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from_role",
+        "to_role",
+        "intent"
+      ],
+      "title": "OrgRoutingRule",
+      "type": "object"
+    },
+    "OrganizationSpec": {
+      "additionalProperties": false,
+      "description": "Basic organization structure & routing rules (L3).",
+      "properties": {
+        "roles": {
+          "items": {
+            "$ref": "#/$defs/OrgRoleSpec"
+          },
+          "minItems": 1,
+          "title": "Roles",
+          "type": "array"
+        },
+        "routing_rules": {
+          "items": {
+            "$ref": "#/$defs/OrgRoutingRule"
+          },
+          "title": "Routing Rules",
+          "type": "array"
+        },
+        "verification_required_for_completion": {
+          "default": true,
+          "title": "Verification Required For Completion",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "roles"
+      ],
+      "title": "OrganizationSpec",
+      "type": "object"
+    },
+    "ResourceBudget": {
+      "additionalProperties": false,
+      "description": "Hard resource limits enforced by L0 AEGIS.",
+      "properties": {
+        "max_cost_usd": {
+          "minimum": 0.0,
+          "title": "Max Cost Usd",
+          "type": "number"
+        },
+        "max_input_tokens": {
+          "exclusiveMinimum": 0,
+          "title": "Max Input Tokens",
+          "type": "integer"
+        },
+        "max_latency_ms": {
+          "exclusiveMinimum": 0,
+          "title": "Max Latency Ms",
+          "type": "integer"
+        },
+        "max_output_tokens": {
+          "exclusiveMinimum": 0,
+          "title": "Max Output Tokens",
+          "type": "integer"
+        },
+        "max_steps": {
+          "exclusiveMinimum": 0,
+          "title": "Max Steps",
+          "type": "integer"
+        },
+        "max_total_tokens": {
+          "exclusiveMinimum": 0,
+          "title": "Max Total Tokens",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "max_input_tokens",
+        "max_output_tokens",
+        "max_total_tokens",
+        "max_latency_ms",
+        "max_cost_usd",
+        "max_steps"
+      ],
+      "title": "ResourceBudget",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Root Management as Code (MaC) v0.1 specification (L4).",
+  "properties": {
+    "aegis_envelope": {
+      "$ref": "#/$defs/AegisEnvelope"
+    },
+    "agents": {
+      "items": {
+        "$ref": "#/$defs/AgentProfileSpec"
+      },
+      "minItems": 1,
+      "title": "Agents",
+      "type": "array"
+    },
+    "ams_protocol_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Ams Protocol Version",
+      "type": "string"
+    },
+    "harness": {
+      "$ref": "#/$defs/HarnessTargetSpec"
+    },
+    "interventions": {
+      "$ref": "#/$defs/InterventionToggles"
+    },
+    "metadata": {
+      "additionalProperties": true,
+      "title": "Metadata",
+      "type": "object"
+    },
+    "organization": {
+      "$ref": "#/$defs/OrganizationSpec"
+    },
+    "spec_id": {
+      "minLength": 1,
+      "title": "Spec Id",
+      "type": "string"
+    },
+    "track": {
+      "default": "compat",
+      "enum": [
+        "compat",
+        "native"
+      ],
+      "title": "Track",
+      "type": "string"
+    },
+    "version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "spec_id",
+    "version",
+    "aegis_envelope",
+    "agents",
+    "organization"
+  ],
+  "title": "MaCSpec",
+  "type": "object"
+}
