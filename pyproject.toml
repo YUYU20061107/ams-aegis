@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ams-aegis"
+version = "0.1.0"
+description = "AMS-AEGIS Phase 0 & Phase 1 Compat MVP: Agent Management System with L0-L4 AEGIS Governance"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "pydantic>=2.10,<3.0",
+    "pyyaml>=6.0.2",
+    "jsonschema>=4.23",
+    "typer>=0.15",
+    "fastapi>=0.115",
+    "uvicorn>=0.34",
+    "httpx>=0.28",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.11",
+]
+
+[project.scripts]
+ams = "ams.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ams"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
