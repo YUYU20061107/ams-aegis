@@ -1,0 +1,24 @@
+# Local runtime data & audit artifacts
+.ams_data/
+
+# Virtual environments
+.venv/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Local databases
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+
+# Environment secrets
+.env
+.env.*
